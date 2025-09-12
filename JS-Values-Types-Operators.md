@@ -207,3 +207,8 @@ console.log(null !== undefined); // strict inequality
 - To avoid coercion, use the strict (in)equality.
 
 ---
+
+## Primitive Types: Example Codes
+- [Week01/primitive-types.js](../Week01/primitive-types.js)
+
+---
