@@ -52,16 +52,13 @@
 - **Global scope**: variable is visible in all scopes.
 - **Local scope**: variable is visible only inside a **function** or a **block**.
     ```js
-    function test(n) { // local to the function
-        let a = 1; // also local to the function
-        console.log(x)
+    function test(n) { // n: local to the function
+        let a = 1; // a: also local to the function
         return n - a;
     }
-    x = 0
-    //test(5)
-    let x = 10;   // global
+    let x = 10;   // x: global
     if (x > 0) {
-        let y = 20; // local to the block
+        let y = 20; // y: local to the block
     }
     ```
 
@@ -334,7 +331,7 @@
     // → Counting 1: 9
     console.log("Counting 5:", counting5(510))
     // → Counting 5: 1
-    console.log("Counting 5:", counting5(5443))
+    console.log("Counting 5:", counting5(5453))
     // → Counting 5: 3
     ```
 
