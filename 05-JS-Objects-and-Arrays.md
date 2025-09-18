@@ -294,7 +294,7 @@ point6.print();
 - Notes:
     - The constructor function is Point2D (not a built-in);
     - We are accessing the property prototype from Point2D;
-    - All objects created subsequent to adding the new property to the prototype of Point2D, have color and setColor properties.
+    - All objects created after adding the new property to the Point2D prototype have the color and setColor properties.
 
 ---
 
@@ -405,7 +405,6 @@ point6.print();
     console.log([0, 1, 2, 3, 4].slice(2));
     // → [ 2, 3, 4 ]
     ```
-
 ---
 
 ## General Object Methods
@@ -539,7 +538,6 @@ point6.print();
     console.log(str1.concat(", ", "my", " ", "friend"));
     // → Hello, my friend
     ```
-
 ---
 
 ## JSON
@@ -566,12 +564,40 @@ point6.print();
     console.log(JSON.parse(personSerialized).surnames);
     // → [ 'Silva', 'Nunes' ]
     ```
+
+---
+
+## Examples
+
+- Objects, arrays and constructor functions: 
+    - [Week02/arrays-objects.js](../Week02/arrays-objects.js)
+- Constructor functions and prototype to add properties to an object: 
+    - [Week02/constructor-functions-and-prototype.js](../Week02/constructor-functions-and-prototype.js)
+- Call and apply:
+    - [Week02/call-apply.js](../Week02/call-apply.js)
+- Use of prototype and closure to change the built-in String `concat` method:
+    - [Week02/prototype-concat.js](../Week02/prototype-concat.js)
+- JSON example:
+    - [Week02/json-ex.js](../Week02/json-ex.js)
+
 ---
 
 ## Exercises
 
-- From the book Eloquent JavaScript: 
+1. From the book Eloquent JavaScript: 
     - https://eloquentjavascript.net/04_data.html#h-TcUD2vzyMe
     - *The sum of a range*, *Reversing an array*, and *Deep comparison*. 
+2. Write a JavaScript function that overrides the default `console.log` behavior so that every message logged to the console is automatically prefixed with the current date and time.  
 
+    **Note :** You can use `Date()` to get a string with the current date and time in the default format.  
+
+    Example:
+    ```js
+    console.log("Hello, world!");
+    ```
+
+    Output:
+    ```
+    Mon Sep 15 2025 10:42:30 GMT+0000 (Coordinated Universal Time) - Hello, world!
+    ```
 ---
