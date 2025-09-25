@@ -156,11 +156,15 @@
 1. Initialize a new Node.js project: `npm init`
     - Answer the questions using default value or introducing a new value.
     - Or `npm init -y` to answer *yes* to every question.
-2. Create folder `test` to put Mocha test files there.
-3. Add `"type": "module"` to `package.json` file to enable ESM.
-4. Add mocha to `package.json` in the property `test` from property `script`, in `package.json` file.
+2. Install Mocha:
+    ```bash
+    npm install mocha --save-dev
+    ```
+3. Create folder `test` to put Mocha test files there.
+4. Add `"type": "module"` to `package.json` file to enable ESM.
+5. Add mocha to `package.json` in the property `test` from property `script`, in `package.json` file.
     - `"scripts": {"test": "mocha"}` 
-5. Command to run test with NPM:
+6. Command to run test with NPM:
     ```bash
     npm test
     ```
