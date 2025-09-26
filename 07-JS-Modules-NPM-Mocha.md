@@ -176,7 +176,7 @@
     - But it is preferable to use the extension `.mjs`.
 2. Example with `daytime.mjs` module: [Week03/Dayname-mocha-example/test/dayname-test.mjs](../Week03/Dayname-mocha-example/test/dayname-test.mjs).
 
-- To run these tests (from [Week03/Power-mocha-example/](../Week03/Power-mocha-example/) or [[Week03/Dayname-mocha-example/]([../Week03/Dayname-mocha-example/)):
+- To run these tests (from [Week03/Power-mocha-example/](../Week03/Power-mocha-example/) or [Week03/Dayname-mocha-example/]([../Week03/Dayname-mocha-example/)):
     1. Initialize a new Node.js project: `npm init -y`.
     2. Install Mocha: `npm install mocha --save-dev`.
     3. Open the `package.json` file to edit its properties:
