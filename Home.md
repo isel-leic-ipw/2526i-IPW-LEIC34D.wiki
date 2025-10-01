@@ -10,3 +10,7 @@
 4. [JavaScript: Functions](https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/wiki/04-JS-Functions)
 5. [JavaScript: Objects and Arrays](https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/wiki/05-JS-Objects-and-Arrays)
 6. [JavaScript: Higher-Order Functions](https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/wiki/06-JS-Higher-Order-Functions)
+7. [JavaScript: Modules, NPM and Testing](https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/wiki/07-JS-Modules-NPM-Mocha)
+8. [JavaScript: Asynchronous Programming](https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/wiki/08-JS-Asynchronous)
+9. [JavaScript: Using Promises](https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/wiki/09-JS-Using-Promises)
+10. [JavaScript: Async/Await](https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/wiki/10-JS-Async-Await)
