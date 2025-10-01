@@ -53,11 +53,13 @@
     - Such as Nodejs (since version 18) and browsers.
 - Syntax:
     ```javascript
-    fetch(input[, init])
+    fetch(resource[, options])
     ```
-    - input: a mandatory argument, the path to the resource to be fetched.
+    - `resource`: a mandatory argument, the path to the resource to be fetched.
         - A string, a `Request` object or an object that produce a string.
-    - init (optional): an object containing options to configure the request.
+    - `options` (optional): an object containing options to configure the request.
+        - A [`RequestInit`](https://developer.mozilla.org/en-US/docs/Web/API/RequestInit) object.
+        - For example, these options can be used to set headers (*e.g.*, a token).
     - Return: a Promise to a `Response` object.
         - `Promise<Response>`
 
@@ -78,7 +80,7 @@
 
 - Objective: get the length of a response from an HTTP request.
     - From a free API.
-- Available at: [Week04/fetch-examples/fetch-sample.mjs](../Week04/fetch-examples/fetch-sample.mjs)
+- Available at: [Week04/fetch-examples/fetch-chucknorris-joke.mjs](../Week04/fetch-examples/fetch-chucknorris-joke.mjs)
 - Both following codes are equivalent:
     1. Each then() return, *i.e*., a promise, is assigned to a constant individually.
         ```javascript
@@ -104,7 +106,7 @@
 
 - Objective: get the joke question and present the answer after ~3s.
     - From the free API: https://official-joke-api.appspot.com/random_joke
-- Available at: [Week04/fetch-examples/fetch-sample2.mjs](../Week04/fetch-examples/fetch-sample2.mjs)
+- Available at: [Week04/fetch-examples/fetch-random-joke.mjs](../Week04/fetch-examples/fetch-random-joke.mjs)
 
 ### Example 3: Multiple HTTP Requests
 - Objective: make two HTTP requests and get the sum of the length of each response.
