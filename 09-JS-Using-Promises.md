@@ -17,10 +17,12 @@
 ### Reading and Writing Files
 - **Example 1**:
     - Objective: read the content of a local file and print it.
-    - Available at: [Week04/fs-promise/fs-read-print.mjs](https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week04/fs-promise/fs-read-print.mjs)
+    - Available at: [Week04/fs-promise/fs-read-print.mjs][code01]
 - **Example 2**:
     - Objective: read the first line of a local file and write this line in a new file.
-    - Available at: [Week04/fs-promise/fs-read-write.mjs](https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week04/fs-promise/fs-read-write.mjs)
+    - Available at: [Week04/fs-promise/fs-read-write.mjs](../blob/main/Week04/fs-promise/fs-read-write.mjs)
+
+[code01]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week04/fs-promise/fs-promise-chaining.mjs
 
 - Remarks:
     - `readFile` returns a promise of Buffer (with the content of the file).
