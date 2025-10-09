@@ -5,16 +5,14 @@
 - Sync program:
     - When you call a function, it returns only when the action has finished and it can return the result. 
     - This stops your program for the time the action takes.
-    - Example: [Week04/basic-sync-async/sync.mjs](../Week04/basic-sync-async/sync.mjs)
+    - Example: [Week04/basic-sync-async/sync.mjs][sync]
 - Async program:
     - Allows multiple things to happen at the "same time".
     - When you start an action, your program continues to run. 
     - When the action finishes, the program is informed and gets access to the result.
 - Example (from the book *Eloquent JavaScript*):
 
-<img src="https://eloquentjavascript.net/img/control-io.svg">
-
-
+![Figure with timeline sync and async.](https://eloquentjavascript.net/img/control-io.svg)
 
 ## JavaScript Asynchronous
 - Two ways to implement:
@@ -65,7 +63,8 @@
     longOperationAsyncWithCallback(10, processResult);
     console.log("END");
     ```
-    - This example is available at: [Week04/basic-sync-async/async-with-callback.mjs](../Week04/basic-sync-async/async-with-callback.mjs).
+    - This example is available at: [Week04/basic-sync-async/async-with-callback.mjs][async-with-callback].
+
 
 ## Promises
 - **[Documentation](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise)**: "The Promise object represents the eventual completion (or failure) of an asynchronous operation and its resulting value."
@@ -197,7 +196,8 @@
 
 ### Promise Example with setTimeout
 - `setTimeout` is used to simulate an async long operation.
-- Example is available at [Week04/basic-sync-async/async-with-promise.mjs](../Week04/basic-sync-async/async-with-promise.mjs).
+- Example is available at [Week04/basic-sync-async/async-with-promise.mjs][async-with-promise].
+
 
 ## JavaScript Single-threaded 
 - JavaScript has one single thread to handle the events.
@@ -205,5 +205,12 @@
 - Async functions (*e.g.*, file system I/O, network I/O) only interrupt the processing.
     - While waiting the interrupt come back, the processor can be used by another operation.
 - The follow example shows a blocked JavaScript program to illustrate this behavior.
-    - [Week04/deadly-javascript-sync.js](../Week04/deadly-javascript-sync.js)
+    - [Week04/deadly-javascript-sync.js][deadly-javascript-sync]
     - `setTimeout` async function never has CPU to set `x = 1` because while-loop is always using the CPU in the single-threaded mode.
+
+---
+
+[sync]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week04/basic-sync-async/sync.mjs
+[async-with-callback]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week04/basic-sync-async/async-with-callback.mjs
+[async-with-promise]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week04/basic-sync-async/async-with-promise.mjs
+[deadly-javascript-sync]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week04/deadly-javascript-sync.js
