@@ -17,12 +17,10 @@
 ### Reading and Writing Files
 - **Example 1**:
     - Objective: read the content of a local file and print it.
-    - Available at: [Week04/fs-promise/fs-read-print.mjs][code01]
+    - Available at: [Week04/fs-promise/fs-read-print.mjs][fs-read-print]
 - **Example 2**:
     - Objective: read the first line of a local file and write this line in a new file.
-    - Available at: [Week04/fs-promise/fs-read-write.mjs](../blob/main/Week04/fs-promise/fs-read-write.mjs)
-
-[code01]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week04/fs-promise/fs-promise-chaining.mjs
+    - Available at: [Week04/fs-promise/fs-read-write.mjs][fs-read-write]
 
 - Remarks:
     - `readFile` returns a promise of Buffer (with the content of the file).
@@ -34,11 +32,11 @@
 - Promises can be chained as the methods then/catch return a Promise.
 - **Example 1**:
     - Objective: read the first line of a local file and write this line in a new file.
-    - Available at: [Week04/fs-promise/fs-promise-chaining.mjs](https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week04/fs-promise/fs-promise-chaining.mjs)
+    - Available at: [Week04/fs-promise/fs-promise-chaining.mjs][fs-promise-chaining]
 
 - **Example 2**:
     - Objective: read a JSON file and extract the object.
-    - Available at: [Week04/fs-promise/fs-read-json.mjs](https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week04/fs-promise/fs-read-json.mjs)
+    - Available at: [Week04/fs-promise/fs-read-json.mjs][fs-read-json]
 
 
 
@@ -55,11 +53,11 @@
     - Such as Nodejs (since version 18) and browsers.
 - Syntax:
     ```javascript
-    fetch(input[, init])
+    fetch(resource[, options])
     ```
-    - input: a mandatory argument, the path to the resource to be fetched.
+    - resource: a mandatory argument, the path to the resource to be fetched.
         - A string, a `Request` object or an object that produce a string.
-    - init (optional): an object containing options to configure the request.
+    - options (optional): an object containing options to configure the request.
     - Return: a Promise to a `Response` object.
         - `Promise<Response>`
 
@@ -80,7 +78,7 @@
 
 - Objective: get the length of a response from an HTTP request.
     - From a free web API.
-- Available at: [Week04/fetch-examples/fetch-chucknorris-joke.mjs](https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week04/fetch-examples/fetch-chucknorris-joke.mjs)
+- Available at: [Week04/fetch-examples/fetch-chucknorris-joke.mjs][fetch-chucknorris-joke]
 - Both following codes are equivalent:
     1. Each then() return, *i.e*., a promise, is assigned to a constant individually.
         ```javascript
@@ -106,11 +104,11 @@
 
 - Objective: get the joke question and present the answer after ~3s.
     - From the free API: https://official-joke-api.appspot.com/random_joke
-- Available at: [Week04/fetch-examples/fetch-random-joke.mjs](https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week04/fetch-examples/fetch-random-joke.mjs)
+- Available at: [Week04/fetch-examples/fetch-random-joke.mjs][fetch-random-joke]
 
 ### Example 3: Multiple HTTP Requests
 - Objective: make two HTTP requests and get the sum of the length of each response.
-- Available at: [Week04/fetch-examples/http-requests.mjs](https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week04/fetch-examples/http-requests.mjs)
+- Available at: [Week04/fetch-examples/http-requests.mjs][http-requests]
 
 ---
 
@@ -155,7 +153,7 @@
     ```
 - Example:
     - Objective: make multiple HTTP requests and get the sum of the length of each response. 
-    - available at: [Week05/promise-concurrency/promise-all.js](https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week05/promise-concurrency/promise-all.js).
+    - available at: [Week05/promise-concurrency/promise-all.js][promise-all].
 
 ### Promise any
 
@@ -190,7 +188,7 @@
     ```
 - Example:
     - Objective: make multiple HTTP requests and get the length of the first response. 
-    - Available at: [Week05/promise-concurrency/promise-any.js](https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week05/promise-concurrency/promise-any.js).
+    - Available at: [Week05/promise-concurrency/promise-any.js][promise-any].
 
 ### Promise race
 
@@ -215,7 +213,7 @@
     ```
 - Example:
     - Objective: make multiple HTTP requests and get the first event: in the case of a success, get the length of the response; in the case of a failure, an error. 
-    - available at: [Week05/promise-concurrency/promise-race.js](https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week05/promise-concurrency/promise-race.js).
+    - available at: [Week05/promise-concurrency/promise-race.js][promise-race].
 
 ---
 ## Exercises
@@ -227,3 +225,19 @@
 3. Implement an application that fetches multiple URL from the book Eloquent Javascript (*e.g.*, [https://eloquentjavascript.net/](https://eloquentjavascript.net/)) and prints the title page of the first response (any response). The title page is a string surrounded by the tags `<title>` and `</title>`.
 
 4. Implement an application that fetches multiple URL and counts the occurrence of a given word in the content response of each resource.
+
+---
+
+[fs-read-print]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week04/fs-promise/fs-read-print.mjs
+[fs-read-write]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week04/fs-promise/fs-read-write.mjs
+[fs-promise-chaining]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week04/fs-promise/fs-promise-chaining.mjs
+[fs-read-json]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week04/fs-promise/fs-read-json.mjs
+
+[fetch-chucknorris-joke]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week04/fetch-examples/fetch-chucknorris-joke.mjs
+[fetch-random-joke]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week04/fetch-examples/fetch-random-joke.mjs
+[http-requests]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week04/fetch-examples/http-requests.mjs
+
+[promise-all]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week05/promise-concurrency/promise-all.js
+[promise-any]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week05/promise-concurrency/promise-any.js
+[promise-race]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week05/promise-concurrency/promise-race.js
+
