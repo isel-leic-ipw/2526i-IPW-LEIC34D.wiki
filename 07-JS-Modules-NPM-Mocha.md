@@ -171,12 +171,12 @@
 
 ### Example
 
-1. Example with power built-in operation: [Week03/Power-mocha-example/test/power-test.js](../Week03/Power-mocha-example/test/power-test.js).
+1. Example with power built-in operation: [Week03/Power-mocha-example/test/power-test.js][power-test].
     - Here, the file extension `.js` was used instead of `.mjs` (for demonstration purposes);
     - But it is preferable to use the extension `.mjs`.
-2. Example with `daytime.mjs` module: [Week03/Dayname-mocha-example/test/dayname-test.mjs](../Week03/Dayname-mocha-example/test/dayname-test.mjs).
+2. Example with `daytime.mjs` module: [Week03/Dayname-mocha-example/test/dayname-test.mjs][dayname-test].
 
-- To run these tests (from [Week03/Power-mocha-example/](../Week03/Power-mocha-example/) or [Week03/Dayname-mocha-example/]([../Week03/Dayname-mocha-example/)):
+- To run these tests (from [Week03/Power-mocha-example/][Power-mocha-example] or [Week03/Dayname-mocha-example/][Dayname-mocha-example]):
     1. Initialize a new Node.js project: `npm init -y`.
     2. Install Mocha: `npm install mocha --save-dev`.
     3. Open the `package.json` file to edit its properties:
@@ -191,3 +191,10 @@
 
 2. Write a set of **unit tests** for the functions from **Exercise 2** using the **Mocha** testing framework.  
 The tests should verify that each function behaves correctly with various inputs, including edge cases.
+
+---
+
+[power-test]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week03/Power-mocha-example/test/power-test.js
+[dayname-test]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week03/Dayname-mocha-example/test/dayname-test.mjs
+[Power-mocha-example]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week03/Power-mocha-example/
+[Dayname-mocha-example]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week03/Dayname-mocha-example/
