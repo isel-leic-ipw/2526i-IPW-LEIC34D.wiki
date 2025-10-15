@@ -4,6 +4,7 @@
 
 ## Content
 
+### JavaScript Programming
 1. [JavaScript: Overview and Language Concepts](https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/wiki/01-JS-Overview-and-Concepts)
 2. [JavaScript: Values, Types, and Operators](https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/wiki/02-JS-Values-Types-Operators)
 3. [JavaScript: Program Structures](https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/wiki/03-JS-Structures)
@@ -14,3 +15,8 @@
 8. [JavaScript: Asynchronous Programming](https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/wiki/08-JS-Asynchronous)
 9. [JavaScript: Using Promises](https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/wiki/09-JS-Using-Promises)
 10. [JavaScript: Async/Await](https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/wiki/10-JS-Async-Await)
+----
+
+### Web Programming
+11. [Introduction to the Web](https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/wiki/11-Introduction-to-the-Web)
+12. [Introduction to the Express Framework](https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/wiki/12-Express-Framework)
