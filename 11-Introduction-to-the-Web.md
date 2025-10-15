@@ -61,7 +61,7 @@
     - Representation: **representation format** of a identified **resource**.
         - Example: HTML representation of a web document.
 
-![Source: https://www.w3.org/TR/webarch/uri-res-rep.png](https://www.w3.org/TR/webarch/uri-res-rep.png)
+![Source: https://www.w3.org/TR/webarch/uri-res-rep.png](https://www.w3.org/TR/webarch/uri-res-rep.png)Source: https://www.w3.org/TR/webarch/uri-res-rep.png
 
 ## Resources
 
@@ -185,6 +185,8 @@
         - `content_type`: type of document (`post` value is an article);
         - `language`: the language of the document.
 
+
+
 ## HTTP
 
 - Hypertext Transport Protocol (HTTP) [[RFC 1945](https://datatracker.ietf.org/doc/html/rfc1945); [RFC 2616](https://datatracker.ietf.org/doc/html/rfc2616)].
@@ -219,9 +221,9 @@
 | PUT     | Replaces all current representations of the target resource with the request content.                       |
 | DELETE  | Deletes the specified resource.                                                                             |
 | CONNECT | Establishes a tunnel to the server identified by the target resource.                                       |
-| OPTIONS | Requests permitted communication options for a given URL or server.                                                |
+| OPTIONS | Requests permitted communication options for a given URL or server.                                         |
 | TRACE   | Performs a message loop-back test along the path to the target resource.                                    |
-| PATCH   | Applies partial modifications to the resource. |
+| PATCH   | Applies partial modifications to the resource.                                                              |
 
 #### Request URI
 
@@ -349,6 +351,7 @@
 - Example tools:
     - VScode extension: **Rest Client** from Huachao Mao.
         - Installation guide: in extensions, search for **Rest Client** and install the tool on VScode.
+        - https://marketplace.visualstudio.com/items?itemName=humao.rest-client
     - Postman:
         - https://www.postman.com/downloads/
         - Also as add-on in Edge Browser ([Postman Interceptor](https://microsoftedge.microsoft.com/addons/detail/postman-interceptor/nbjbemmokmdpdokpnbfpdfbikmhgilmc)).
@@ -361,14 +364,16 @@
 
 - HTTP GET: [Week06/fetch-http-examples/test-http-get-fetch.mjs][test-http-get-fetch]
 - HTTP POST: [Week06/fetch-http-examples/test-http-post-fetch.mjs][test-http-post-fetch]
+- HTTP requests for the Football API: [Week06/fetch-http-examples/test-api-football.mjs][test-api-football]
 
 ## Request Examples with Rest Client
 
 - Rest Client is an VSCode extension.
-- Request Samples: [Week06/rest-client-examples/requests.http][request-samples]
-- Some examples of Status code: [Week06/rest-client-examples/requests.http][request-status-code]
+- General request samples: [Week06/rest-client-examples/requests-samples.http][request-samples]
+- Football API request samples: [Week06/rest-client-examples/resquests-footballAPI.http][resquests-footballAPI]
+- Some examples of Status code: [Week06/rest-client-examples/request-status-code.http][request-status-code]
 
-### Installing Key API
+### Installing Key Token for an API
 
 - Create the file `.vscode/settings.json` in the main project directory with the content:
     ```json
@@ -380,15 +385,23 @@
         }
     }
     ```
-- Create the file `.vscode/.gitignore` with the content:
-    ```text
-    settings.json
-    ```
-    - This will avoid push your key value to the GitHub repository.
+- `KEY` is the environment variable name (you can choose any name).
+    - Use this env. variable in the headers of an HTTP request using the API, such as:
+        ```http
+        GET http://api.football-data.org/v4/matches
+        X-Auth-Token: {{ KEY }}
+        ```
+- Avoiding pushing the KEY value in a GitHub repository:
+    - Create the file `.vscode/.gitignore` with the content:
+        ```text
+        settings.json
+        ```
 
 ---
 
-[test-http-get-fetch]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC33D/blob/main/Week06/fetch-http-examples/test-http-get-fetch.mjs
-[test-http-post-fetch]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC33D/blob/main/Week06/fetch-http-examples/test-http-post-fetch.mjs
-[request-samples]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC33D/blob/main/Week06/rest-client-examples/request-samples.http
-[request-status-code]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC33D/blob/main/Week06/rest-client-examples/request-status-code.http
+[test-http-get-fetch]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week06/fetch-http-examples/test-http-get-fetch.mjs
+[test-http-post-fetch]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week06/fetch-http-examples/test-http-post-fetch.mjs
+[test-api-football]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week06/fetch-http-examples/test-api-football.mjs
+[request-samples]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week06/rest-client-examples/request-samples.http
+[resquests-footballAPI]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week06/rest-client-examples/resquests-footballAPI.http
+[request-status-code]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week06/rest-client-examples/request-status-code.http
