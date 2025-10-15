@@ -370,7 +370,7 @@
 
 - Rest Client is an VSCode extension.
 - General request samples: [Week06/rest-client-examples/requests-samples.http][request-samples]
-- Football API request samples: [Week06/rest-client-examples/resquests-footballAPI.http][resquests-footballAPI]
+- Football API request samples: [Week06/rest-client-examples/requests-footballAPI.http][requests-footballAPI]
 - Some examples of Status code: [Week06/rest-client-examples/request-status-code.http][request-status-code]
 
 ### Installing Key Token for an API
@@ -403,5 +403,5 @@
 [test-http-post-fetch]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week06/fetch-http-examples/test-http-post-fetch.mjs
 [test-api-football]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week06/fetch-http-examples/test-api-football.mjs
 [request-samples]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week06/rest-client-examples/request-samples.http
-[resquests-footballAPI]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week06/rest-client-examples/resquests-footballAPI.http
+[requests-footballAPI]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week06/rest-client-examples/requests-footballAPI.http
 [request-status-code]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week06/rest-client-examples/request-status-code.http
