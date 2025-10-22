@@ -185,6 +185,8 @@ function sendHello(req, res){
 }
 ```
 
+- Available at: [Week07/example-hello-express/][example-hello-express].
+
 ### Testing
 
 1. In Terminal, go to the directory of the application server.
@@ -449,7 +451,7 @@ function getAllTasks(req, res){
 
 #### Complete code
 
-- Available at: [example-task-express-v0/](example-task-express-v0/).
+- Available at: [Week07/example-task-express-v0/][example-task-express-v0].
 - First version (this):
     - Task data are in **memory**.
 - Next versions (in next classes):
@@ -514,3 +516,8 @@ The API must support the following operations:
     "pages": 348
 }
 ```
+
+---
+
+[example-hello-express]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week07/example-hello-express/
+[example-task-express-v0]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week07/example-task-express-v0/
