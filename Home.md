@@ -20,3 +20,4 @@
 ### Web Programming
 11. [Introduction to the Web](https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/wiki/11-Introduction-to-the-Web)
 12. [Express Framework](https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/wiki/12-Express-Framework)
+13. [REST Web API](https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/wiki/13-REST-Web-API)
