@@ -451,7 +451,7 @@ function getAllTasks(req, res){
 
 #### Complete code
 
-- Available at: [Week07/example-task-express-v0/][example-task-express-v0].
+- Available at: [Week07/example-tasks-v0.0.1/][example-tasks-v0.0.1].
 - First version (this):
     - Task data are in **memory**.
 - Next versions (in next classes):
@@ -520,4 +520,4 @@ The API must support the following operations:
 ---
 
 [example-hello-express]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week07/example-hello-express/
-[example-task-express-v0]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week07/example-task-express-v0/
+[example-tasks-v0.0.1]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week07/example-tasks-v0.0.1/
