@@ -72,7 +72,7 @@
     ```
     tasks-server.mjs → tasks-web-api.mjs → tasks-services.mjs → tasks-data-mem.mjs
     ```
-- See example available at: [example-tasks/](example-tasks/)
+- See example available at: [Week07/example-tasks-v0.0.2/][example-tasks-v0.0.2]
 
 ### Add Users to the Tasks API
 
@@ -268,9 +268,28 @@
         }
     }
     ```
+### Getting Token in the Tasks Web API
+
+- Remembering the header Authentication syntax:
+```http
+Authentication: Bearer <token>
+```
+
+```javascript
+// Auxiliary module function
+function getToken(req) {
+  const authHeader = req.get("Authorization");
+  if (authHeader){
+    const tokenParts = authHeader.split(" ");
+    if(tokenParts && tokenParts[0] == "Bearer") {
+        return tokenParts[1];
+    }
+  }
+}
+```
 
 ### Complete Code
-- Available at: [example-tasks-v0.0.3/](../blob/main/example-tasks-v0.0.3/)
+- Available at: [Week07/example-tasks-v0.1.0/][example-tasks-v0.1.0]
 
 ### Testing with Rest Client
 
@@ -296,3 +315,6 @@
     Authorization: Bearer {{token}}
     ```
 
+---
+[example-tasks-v0.0.2]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week07/example-tasks-v0.0.2/
+[example-tasks-v0.1.0]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week07/example-tasks-v0.1.0/
