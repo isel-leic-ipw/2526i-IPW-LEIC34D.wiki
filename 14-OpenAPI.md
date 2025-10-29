@@ -1,4 +1,4 @@
-# OpenAPI
+# OpenAPI Specification
 
 - OpenAPI Specification (formerly Swagger Specification) is an API description format for REST APIs.
     - https://swagger.io/specification/
@@ -53,13 +53,13 @@
                 description: Optional extended description in CommonMark or HTML.
                 responses:
                     "200": # status code
-                    description: A JSON array of user names
-                    content:
-                        application/json:
-                        schema:
-                            type: array
-                            items:
-                                type: string
+                        description: A JSON array of user names
+                        content:
+                            application/json:
+                                schema:
+                                    type: array
+                                    items:
+                                        type: string
     ```
 
 ## OpenAPI for Tasks Web API
@@ -101,7 +101,7 @@
         version: 1.0.0
     servers:
         - description: Localhost server for testing API
-        url: http://localhost:8000
+          url: http://localhost:8000
 
     security:
         - bearerAuth: []
@@ -169,11 +169,11 @@
                       description: Query to search a String in all tasks returning a subset of tasks.
                 responses:
                     200:
-                    description: In case of success, returns a list of tasks.
-                    content:
-                        application/json:
-                            schema:
-                                $ref: "#/components/schemas/Tasks"
+                        description: In case of success, returns a list of tasks.
+                        content:
+                            application/json:
+                                schema:
+                                    $ref: "#/components/schemas/Tasks"
                     401:
                         $ref: "#/components/responses/401Unauthorized"
                     400:
@@ -247,8 +247,8 @@
                                     $ref: "#/components/schemas/NewTaskCreated"
                     401:
                         $ref: "#/components/responses/401Unauthorized"
-                    404:
-                        $ref: "#/components/responses/404NotFound"
+                    400:
+                        $ref: "#/components/responses/400InvalidBody"
     components:
         schemas:
             NewTaskCreated:
@@ -295,6 +295,7 @@
                         $ref: "#/components/responses/401Unauthorized"
                     404:
                         $ref: "#/components/responses/404NotFound"
+    ```
 
 
 ### Status Code
