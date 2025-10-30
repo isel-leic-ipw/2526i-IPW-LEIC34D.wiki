@@ -1,19 +1,19 @@
 # Designing a Web API: Structure and Web API Modules
 
-This lesson consists of showing some steps in the design of a Web API.
-    - Case study application: **Tasks Web API**.
-Main steps:
-1. Create the documentation of the API using OpenAPI Specification.
-2. Organize modules (*e.g.*, Web API, services and data) in directories according their functionalities.
-3. Create the server module with Express framework according to the paths and methods specified in the documentation.
-4. Create and test Web API modules.
-5. Create and test services modules.
-6. Create and test data (in memory) modules.
+- This lesson consists of showing some steps in the design of a Web API.
+  - Case study application: **Tasks Web API**.
+- Main steps:
+  1. Create the documentation of the API using OpenAPI Specification.
+  2. Organize modules (*e.g.*, Web API, services and data) in directories according their functionalities.
+  3. Create the server module with Express framework according to the paths and methods specified in the documentation.
+  4. Create and test Web API modules.
+  5. Create and test services modules.
+  6. Create and test data (in memory) modules with Promises.
 
 ## 1. OpenAPI Documentation
 
 - Presented in the last lesson: [14-OpenAPI](14-OpenAPI)
-- In this lesson, we will follow:
+- In this lesson, we will follow the example for Tasks Web API:
     - [Week08/example-tasks-v1.0.0/docs/tasks-api.yaml][tasks-api-yaml]
 
 ## 2. Directory Structure
@@ -68,8 +68,8 @@ Main steps:
 - Example of error interface:
     ```json
     {
-        internalError: <number>
-        message: <string>
+        internalError: <number>,
+        description: <string>
     }
     ```
 #### Common Internal Errors Module
@@ -116,7 +116,10 @@ export function errorToHttp(e) {
         case INTERNAL_ERROR_CODES.MISSING_TOKEN: return new HttpResponseError(401, e)
         case INTERNAL_ERROR_CODES.NOT_AUTHORIZED: return new HttpResponseError(401, e);
         case INTERNAL_ERROR_CODES.USER_ALREADY_EXISTS: return new HttpResponseError(400, e);
-        default: return new HttpResponseError(500, "Internal server error. Contact your professor!");
+        default: return new HttpResponseError(500, {
+          internalError: 0,
+          description: "Internal server error. Contact your professor!"
+        });
     }
 }
 ```
@@ -147,14 +150,14 @@ export function errorToHttp(e) {
                     description: user created
                     content:
                         application/json:
-                        schema:
-                            required:
-                            - token
-                            type: object
-                            properties:
-                            token:
-                                type: string
-                                format: uuid
+                          schema:
+                              required:
+                                - token
+                              type: object
+                              properties:
+                                token:
+                                    type: string
+                                    format: uuid
                 400:
                     $ref: "#/components/responses/400InvalidBody"  
     ```
@@ -182,7 +185,7 @@ export function errorToHttp(e) {
         // Success
         const userToken = output;
         res.status(201);
-        res.json(userToken);
+        res.json({token: userToken});
     }
     ```
 - **Testing**:
@@ -278,8 +281,8 @@ export function errorToHttp(e) {
         // Missing token error
         if (! userToken){
             const error = errorToHttp({
-                code: INTERNAL_ERROR_CODES.MISSING_TOKEN,
-                error: "Missing Token."
+              internalError: INTERNAL_ERROR_CODES.MISSING_TOKEN,
+              description: "Missing Token"
             });
             res.status(error.status);
             res.json(error.body);
@@ -510,7 +513,7 @@ function internal_getAllTasks(req, res){
 
 
 ---
-[example-tasks-v1.0.0]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week08/example-tasks-v1.0.0/
-[mock-users-services]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week08/example-tasks-v1.0.0/services/mock-users-services.mjs
-[mock-tasks-services]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week08/example-tasks-v1.0.0/services/mock-tasks-services.mjs
-[tasks-api-yaml]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week08/example-tasks-v1.0.0/docs/tasks-api.yaml
+[example-tasks-v1.0.0]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC33D/blob/main/Week08/example-tasks-v1.0.0/
+[mock-users-services]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC33D/blob/main/Week08/example-tasks-v1.0.0/services/mock-users-services.mjs
+[mock-tasks-services]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC33D/blob/main/Week08/example-tasks-v1.0.0/services/mock-tasks-services.mjs
+[tasks-api-yaml]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC33D/blob/main/Week08/example-tasks-v1.0.0/docs/tasks-api.yaml
