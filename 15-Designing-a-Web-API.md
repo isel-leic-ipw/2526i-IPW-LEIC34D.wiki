@@ -47,13 +47,9 @@
 ## 3. Web API Modules
 
 - In this step, the web API module only has a view of HTTP **requests** and **responses**, and the return **output from service modules**.
-    - Can not define all HTTP status codes: responsibility of the services modules.
-    - For while, can only define:
-        - Success statuses (*e.g.*, 200, 201);
-        - Status code 401, missing token;
-        - A generic status code error, such as 404 (Not Found).
-    - Error status code will be better defined later...
-- Tasks Web API: there are 2 modules.
+    - Interface with server: requests and responses.
+    - Interface with services module: internal decision (*e.g.*, an object representing the state).
+- Tasks Web API: there are 2 web API modules.
     - for Users: `web/api/users-web-api.mjs`;
     - for Tasks: `web/api/tasks-web-api.mjs`.
 
