@@ -44,7 +44,15 @@
                    └─── users-web-api.mjs
     ```
 
-## 3. Web API Modules
+## 3. Server
+
+- Main sections in the server file:
+  1. Dependencies: import of the internal and external modules;
+  2. Middleware use: specify necessary middleware uses, such as JSON parser and Swagger UI (User Interface). 
+  3. Express endpoints: HTTP methods and path routes;
+  4. Application listening: starting server indicating values such as hostname and port.
+
+## 4. Web API Modules
 
 - In this step, the web API module only has a view of HTTP **requests** and **responses**, and the return **output from service modules**.
     - Interface with server: requests and responses.
@@ -73,15 +81,17 @@
 - The common file `commons/internal-errors.mjs` describe an example of internal errors:
 ```javascript
 export const INTERNAL_ERROR_CODES = {
-    INVALID_BODY: 1,
-    INVALID_QUERY: 2,
-    INVALID_PARAMETER: 3,
-    TASK_NOT_FOUND: 4,
-    USER_NOT_FOUND: 5,
-    MISSING_TOKEN: 6,
-    NOT_AUTHORIZED: 7,
-    MISSING_PARAMETER: 8,
-    USER_ALREADY_EXISTS: 9
+    SERVER_ERROR: 1,
+    INVALID_USER: 2,
+    INVALID_TASK: 3,
+    INVALID_QUERY: 4,
+    INVALID_PARAMETER: 5,
+    TASK_NOT_FOUND: 6,
+    USER_NOT_FOUND: 7,
+    USER_ALREADY_EXISTS: 8,
+    MISSING_PARAMETER: 9,
+    MISSING_TOKEN: 10,
+    NOT_AUTHORIZED: 11
 };
 ```
 
@@ -102,21 +112,22 @@ function HttpResponseError(status, e) {
 }
 
 export function errorToHttp(e) {
-    switch(e.internalError) {
-        case INTERNAL_ERROR_CODES.INVALID_BODY: return new HttpResponseError(400, e);
-        case INTERNAL_ERROR_CODES.INVALID_QUERY: return new HttpResponseError(400, e);
-        case INTERNAL_ERROR_CODES.INVALID_PARAMETER: return new HttpResponseError(400, e);
-        case INTERNAL_ERROR_CODES.MISSING_PARAMETER: return new HttpResponseError(400, e);
-        case INTERNAL_ERROR_CODES.TASK_NOT_FOUND: return new HttpResponseError(404, e);
-        case INTERNAL_ERROR_CODES.USER_NOT_FOUND: return new HttpResponseError(404, e);
-        case INTERNAL_ERROR_CODES.MISSING_TOKEN: return new HttpResponseError(401, e)
-        case INTERNAL_ERROR_CODES.NOT_AUTHORIZED: return new HttpResponseError(401, e);
-        case INTERNAL_ERROR_CODES.USER_ALREADY_EXISTS: return new HttpResponseError(400, e);
-        default: return new HttpResponseError(500, {
-          internalError: 0,
-          description: "Internal server error. Contact your professor!"
-        });
-    }
+  switch(e.internalError) {
+    case INTERNAL_ERROR_CODES.INVALID_TASK: return new HttpResponseError(400, e);
+    case INTERNAL_ERROR_CODES.INVALID_USER: return new HttpResponseError(400, e);
+    case INTERNAL_ERROR_CODES.INVALID_QUERY: return new HttpResponseError(400, e);
+    case INTERNAL_ERROR_CODES.INVALID_PARAMETER: return new HttpResponseError(400, e);
+    case INTERNAL_ERROR_CODES.TASK_NOT_FOUND: return new HttpResponseError(404, e);
+    case INTERNAL_ERROR_CODES.USER_NOT_FOUND: return new HttpResponseError(404, e);
+    case INTERNAL_ERROR_CODES.USER_ALREADY_EXISTS: return new HttpResponseError(400, e);
+    case INTERNAL_ERROR_CODES.MISSING_PARAMETER: return new HttpResponseError(400, e);
+    case INTERNAL_ERROR_CODES.MISSING_TOKEN: return new HttpResponseError(401, e)
+    case INTERNAL_ERROR_CODES.NOT_AUTHORIZED: return new HttpResponseError(401, e);
+    default: return new HttpResponseError(500, {
+        internalError: INTERNAL_ERROR_CODES.SERVER_ERROR,
+        description: "Internal server error. Contact your professor!"
+      });
+  }
 }
 ```
 
@@ -124,78 +135,79 @@ export function errorToHttp(e) {
 
 - The specification indicates that:
 
-    ```yaml
-    /users:
-        description: The resource that contains all users
-        post:
-            tags:
-                - Users
-            summary: adds a user
-            description: Adds a user to the system
-            operationId: addUser
-            security: []  # Remove the need for authorization
-            requestBody:
-                description: User to add
-                content:
-                application/json:
-                    schema:
-                    $ref: "#/components/schemas/NewUser"
-                required: true
-            responses:
-                201:
-                    description: user created
-                    content:
-                        application/json:
-                          schema:
-                              required:
-                                - token
-                              type: object
-                              properties:
-                                token:
-                                    type: string
-                                    format: uuid
-                400:
-                    $ref: "#/components/responses/400InvalidBody"  
-    ```
+  ```yaml
+  /users:
+      description: The resource that contains all users
+      post:
+          tags:
+              - Users
+          summary: adds a user
+          description: Adds a user to the system
+          operationId: addUser
+          security: []  # Remove the need for authorization
+          requestBody:
+              description: User to add
+              content:
+              application/json:
+                  schema:
+                  $ref: "#/components/schemas/NewUser"
+              required: true
+          responses:
+              201:
+                  description: user created
+                  content:
+                      application/json:
+                        schema:
+                            required:
+                              - token
+                            type: object
+                            properties:
+                              token:
+                                  type: string
+                                  format: uuid
+              400:
+                  $ref: "#/components/responses/400InvalidBody"  
+  ```
 - NewUser component:
-    ```yaml
-    NewUser:
-        type: object
-        required:
-            - username
-        properties:
-            username:
-                type: string
-                example: asilva    
-    ```
+  ```yaml
+  NewUser:
+      type: object
+      required:
+          - username
+      properties:
+          username:
+              type: string
+              example: asilva    
+  ```
 - The operation should be:
-    ```javascript
-    export function addUser(req, res){
-        const output = usersServices.addUser(req.body.username);
-        if (output.internalError){
-            const error = errorToHttp(output);
-            res.status(error.status);
-            res.json(error.body);
-            return ;
-        }
-        // Success
-        const userToken = output;
-        res.status(201);
-        res.json({token: userToken});
+  ```javascript
+  export function addUser(req, res){
+      const output = usersServices.addUser(req.body.username);
+      if (output.internalError){
+          const error = errorToHttp(output);
+          res.status(error.status);
+          res.json(error.body);
+          return ;
+      }
+      // Success
+      const user = output;
+      res.status(201);
+      res.json({token: user.token});
+  }
+  ```
+
+- **Testing**:
+  - Mocking the `users-services.mjs`: [Week08/example-tasks-v1.0.0/services/mock-users-services.mjs][mock-users-services]
+    - This file contains a static array of 2 predefined users and a very basic implementation of the services logic (this will be changed later...).
+  - With REST Client, such as:
+    ```http
+    POST http://localhost:8000/users
+    Content-Type: application/json
+
+    {
+        "username": "mpereira"
     }
     ```
-- **Testing**:
-    - Mocking the `users-services.mjs`: [Week08/example-tasks-v1.0.0/services/mock-users-services.mjs][mock-users-services]
-        - This file contains a static array of 2 users predefined and a very basic implementation of the services logic (this will be changed later...).
-    - With REST Client, such as:
-        ```http
-        POST http://localhost:8000/users
-        Content-Type: application/json
-
-        {
-            "username": "mpereira"
-        }
-        ```
 
 ### Tasks
 
@@ -232,113 +244,113 @@ export function errorToHttp(e) {
   ```
 
 - `Tasks` schema components:
-    ```yaml
-    Tasks:
-      type: object
-      required:
-        - tasks
-      properties:
-        tasks:
-          type: array
-          items:
-            $ref: "#/components/schemas/Task"
-    Task:
-      allOf:
-        - $ref: "#/components/schemas/NewTask"
-        - type: object
-          required:
-            - id
-            - userId
-          properties:
-            id:
-              type: integer
-              example: 1
-            userId:
-              type: integer
-              example: 1
-    NewTask:
-      required:
-        - title
-        - description
-      type: object
-      properties:
-        title:
-          type: string
-          example: Study HTTP
-        description:
-          type: string
-          example: Read the HTTP documentation.
-    ```
+  ```yaml
+  Tasks:
+    type: object
+    required:
+      - tasks
+    properties:
+      tasks:
+        type: array
+        items:
+          $ref: "#/components/schemas/Task"
+  Task:
+    allOf:
+      - $ref: "#/components/schemas/NewTask"
+      - type: object
+        required:
+          - id
+          - userId
+        properties:
+          id:
+            type: integer
+            example: 1
+          userId:
+            type: integer
+            example: 1
+  NewTask:
+    required:
+      - title
+      - description
+    type: object
+    properties:
+      title:
+        type: string
+        example: Study HTTP
+      description:
+        type: string
+        example: Read the HTTP documentation.
+  ```
 
 - The corresponding code should be:
-    ```javascript
-    export function getAllTasks(req, res){
-        const userToken = getToken(req);
-        // Missing token error
-        if (! userToken){
-            const error = errorToHttp({
-              internalError: INTERNAL_ERROR_CODES.MISSING_TOKEN,
-              description: "Missing Token"
-            });
-            res.status(error.status);
-            res.json(error.body);
-            return ;
-        }
-        const output = tasksServices.getAllTasks(req.query, userToken);
-        // Handling services errors
-        if (output.internalError){
-            const error = errorToHttp(output);
-            res.status(error.status);
-            res.json(error.body);
-            return ;
-        }
-        // Success
-        const tasks = output;
-        return res.json(tasks);
-    }
-    ```
+  ```javascript
+  export function getAllTasks(req, res){
+      const userToken = getToken(req);
+      // Missing token error
+      if (! userToken){
+          const error = errorToHttp({
+            internalError: INTERNAL_ERROR_CODES.MISSING_TOKEN,
+            description: "Missing Token"
+          });
+          res.status(error.status);
+          res.json(error.body);
+          return ;
+      }
+      const output = tasksServices.getAllTasks(req.query, userToken);
+      // Handling services errors
+      if (output.internalError){
+          const error = errorToHttp(output);
+          res.status(error.status);
+          res.json(error.body);
+          return ;
+      }
+      // Success
+      const tasks = output;
+      return res.json(tasks);
+  }
+  ```
 - Success response complies with the HTTP response specification because `tasksServices.getAllTasks()` returns an object such as:
-    ```json
-    {
-        "tasks" : [
-            {
-                "id": 1,
-                "title": "Task 1",
-                "description": "Task 1 description",
-                "userId": 2
-            },
-            {
-                "id": 3,
-                "title": "Task 3",
-                "description": "Task 3 description",
-                "userId": 2
-            }
-        ]
-    }
-    ```
+  ```json
+  {
+      "tasks" : [
+          {
+              "id": 1,
+              "title": "Task 1",
+              "description": "Task 1 description",
+              "userId": 2
+          },
+          {
+              "id": 3,
+              "title": "Task 3",
+              "description": "Task 3 description",
+              "userId": 2
+          }
+      ]
+  }
+  ```
 
 - **Testing**:
-    - Mocking the `tasks-services.mjs`: [Week08/example-tasks-v1.0.0/services/mock-tasks-services.mjs][mock-tasks-services]
-        - This file contains a static array of predefined 10 tasks distributed equally between the 2 users.
-        - This file also contains a very basic implementation of the services logic (this will be changed later...).
-    - With REST Client, such as:
-        ```http
-        @token = f1d1cdbc-97f0-41c4-b206-051250684b19
+  - Mocking the `tasks-services.mjs`: [Week08/example-tasks-v1.0.0/services/mock-tasks-services.mjs][mock-tasks-services]
+    - This file contains a static array of predefined 10 tasks distributed equally between the 2 users.
+    - This file also contains a very basic implementation of the services logic (this will be changed later...).
+  - With REST Client, such as:
+    ```http
+    @token = f1d1cdbc-97f0-41c4-b206-051250684b19
 
-        ### Get all tasks
-        GET http://localhost:8000/tasks
-        Authorization: Bearer {{token}}
-        ```
+    ### Get all tasks
+    GET http://localhost:8000/tasks
+    Authorization: Bearer {{token}}
+    ```
 
 #### Processing Requests
 
-- All operations (`e.g.`, getAllTasks, getTask, addTask, ...) need to verify the token request.
+- All operations (*e.g.*, getAllTasks, getTask, addTask, ...) need to verify the token request.
 - Moreover, all operations need to handle the internal error code and convert to HTTP-response status code.
 - For these reasons, a function called `processRequest` will be implemented to handle the processing of requests.
-    - Input: a function representing the main operation.
-    - Output: a function that receives request and response objects wrapping an operation.
-    - All previous operations (e.g., getAllTasks, getTask, addTask, ...) will be replace by a respective internal (non-exported) function with prefix `internal_`.
-        - Example for `getAllTasks`: `internal_getAllTasks`.
+  - Input: a function representing the main operation.
+  - Output: a function that receives request and response objects wrapping an operation.
+  - All previous operations (*e.g.*, getAllTasks, getTask, addTask, ...) will be replace by a respective internal (non-exported) function with prefix `internal_`.
+    - Example for `getAllTasks`: `internal_getAllTasks`.
 
 ```javascript
 export const getAllTasks = processRequest(internal_getAllTasks);
@@ -390,126 +402,126 @@ function internal_getAllTasks(req, res){
 #### Add Task
 
 - OpenAPI specification:
-    ```yaml
-    /tasks:
-        description: Resource that contains all Tasks
-        post:
-            tags:
-                - Tasks
-            summary: adds a task
-            description: Adds a task to the system
-            operationId: addTask
-            requestBody:
-                description: Task to add
-                content:
-                application/json:
-                    schema:
-                        $ref: "#/components/schemas/NewTask"
-            responses:
-                201:
-                    description: Task created
-                    content:
-                        application/json:
-                            schema:
-                                $ref: "#/components/schemas/NewTaskCreated"
-                401:
-                    $ref: "#/components/responses/401Unauthorized"
-                400:
-                    $ref: "#/components/responses/400InvalidBody"
-            
-    ```
+  ```yaml
+  /tasks:
+      description: Resource that contains all Tasks
+      post:
+          tags:
+              - Tasks
+          summary: adds a task
+          description: Adds a task to the system
+          operationId: addTask
+          requestBody:
+              description: Task to add
+              content:
+              application/json:
+                  schema:
+                      $ref: "#/components/schemas/NewTask"
+          responses:
+              201:
+                  description: Task created
+                  content:
+                      application/json:
+                          schema:
+                              $ref: "#/components/schemas/NewTaskCreated"
+              401:
+                  $ref: "#/components/responses/401Unauthorized"
+              400:
+                  $ref: "#/components/responses/400InvalidBody"
+          
+  ```
 - OpenAPI `Task` component:
-    ```yaml
-    NewTask:
-      required:
-        - title
-      type: object
-      properties:
-        title:
-          type: string
-          example: Study HTTP
-        description:
-          type: string
-          example: Read the HTTP documentation.
-    Task:
-      allOf:
-        - $ref: "#/components/schemas/NewTask"
-        - type: object
-          required:
-            - id
-            - userId
-          properties:
-            id:
-              type: integer
-              example: 1
-            userId:
-              type: integer
-              example: 1
-    NewTaskCreated:
-      required:
-        - status
-        - task
-      type: object
-      properties:
-        status:
-          type: string
-          example: Task with id 123 created with success
-        task:
-          $ref: "#/components/schemas/Task"   
-    ```
+  ```yaml
+  NewTask:
+    required:
+      - title
+    type: object
+    properties:
+      title:
+        type: string
+        example: Study HTTP
+      description:
+        type: string
+        example: Read the HTTP documentation.
+  Task:
+    allOf:
+      - $ref: "#/components/schemas/NewTask"
+      - type: object
+        required:
+          - id
+          - userId
+        properties:
+          id:
+            type: integer
+            example: 1
+          userId:
+            type: integer
+            example: 1
+  NewTaskCreated:
+    required:
+      - status
+      - task
+    type: object
+    properties:
+      status:
+        type: string
+        example: Task with id 123 created with success
+      task:
+        $ref: "#/components/schemas/Task"   
+  ```
 
 - The operation code should be:
-    ```javascript
-    function internal_addTask(req, res){
-        const output = tasksServices.addTask(req.body, req.userToken);
-        if (output.internalError) return output;
+  ```javascript
+  function internal_addTask(req, res){
+      const output = tasksServices.addTask(req.body, req.userToken);
+      if (output.internalError) return output;
 
-        // Success case
-        const task = output;
-        res.status(201);
-        res.json({
-            status: `Task ${task.id} was added!`,
-            task: task
-        });
-    }
-    ```
+      // Success case
+      const task = output;
+      res.status(201);
+      res.json({
+          status: `Task ${task.id} was added!`,
+          task: task
+      });
+  }
+  ```
 - In case of success, this code complies with the HTTP response specification because the HTTP response is such:
-    ```json
-    {
-        "status": "Task 10 was added!",
-        "task": {
-            "id": 10,
-            "title": "Task 10",
-            "description": "Task 10 description",
-            "userId": 2
-        }
-    }
-    ```
+  ```json
+  {
+      "status": "Task 10 was added!",
+      "task": {
+          "id": 10,
+          "title": "Task 10",
+          "description": "Task 10 description",
+          "userId": 2
+      }
+  }
+  ```
 - In case of error, such as 400 Bad Request, the HTTP response is:
-    ```json
-    {
-        "code": 1,
-        "error": "Invalid body: missing title and/or description."
-    }
-    ```    
+  ```json
+  {
+      "code": 1,
+      "error": "Invalid body: missing title and/or description."
+  }
+  ```    
 
 #### Other Operations
 
-- Get task by id (`getTask`), delete a task by id (`deleteTask`) and update/replace a task by id ((`updateTask`)) methods follow the same design and development process.
+- Get task by id (`getTask`), delete a task by id (`deleteTask`) and update/replace a task by id (`updateTask`) methods follow the same design and development process.
 - That is:
-    1) OpenAPI documentation (request and all possible responses);
-    2) Create tests with HTTP requests compatible with REST Client;
-    3) Implementation of the operation in the web API for tasks using the function `processRequest`;
-    4) Mocking the services operations;
-    5) Testing the web API module with the HTTP requests.
+  1) OpenAPI documentation (request and all possible responses);
+  2) Create tests with HTTP requests compatible with REST Client;
+  3) Implementation of the operation in the web API for tasks using the function `processRequest`;
+  4) Mocking the services operations;
+  5) Testing the web API module with the HTTP requests.
 
 ## Code (Version 1.0.0)
 - The project of the code implemented until now is available at:
-    - [Week08/example-tasks-v1.0.0/][example-tasks-v1.0.0]
+  - [Week08/example-tasks-v1.0.0/][example-tasks-v1.0.0]
 
 
 ---
-[example-tasks-v1.0.0]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC33D/blob/main/Week08/example-tasks-v1.0.0/
-[mock-users-services]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC33D/blob/main/Week08/example-tasks-v1.0.0/services/mock-users-services.mjs
-[mock-tasks-services]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC33D/blob/main/Week08/example-tasks-v1.0.0/services/mock-tasks-services.mjs
-[tasks-api-yaml]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC33D/blob/main/Week08/example-tasks-v1.0.0/docs/tasks-api.yaml
+[example-tasks-v1.0.0]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week08/example-tasks-v1.0.0/
+[mock-users-services]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week08/example-tasks-v1.0.0/services/mock-users-services.mjs
+[mock-tasks-services]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week08/example-tasks-v1.0.0/services/mock-tasks-services.mjs
+[tasks-api-yaml]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week08/example-tasks-v1.0.0/docs/tasks-api.yaml
