@@ -160,7 +160,7 @@ export function getAllTasks(query, userToken){
   }
   if (queryLen == 1 && "search" in query){
     const querySearch = query["search"];
-    tasksData.searchTasks(tasks, querySearch);
+    const searchedTasks = tasksData.searchTasks(tasks, querySearch);
     return searchedTasks;
   }
   else {
@@ -199,10 +199,10 @@ describe("Testing Tasks Management API services with mock tasks data", () => {
     it("This should return an array with only one task", () => {
       // Act
       const tasks = tasksServices.getAllTasks({search: taskId}, userToken);
-      const task1 = tasksServices.getTask(taskId, userToken);
+      const task3 = tasksServices.getTask(taskId, userToken);
       // Assert
       assert.equal(tasks.length, 1);
-      assert.deepStrictEqual(tasks[0], task1);
+      assert.deepStrictEqual(tasks[0], task3);
     });
   });
 
@@ -343,4 +343,4 @@ describe("Testing Tasks Management API services with mock tasks data", () => {
 [example-tasks-v1.1.0]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week09/example-tasks-v1.1.0/
 [mock-users-data]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week09/example-tasks-v1.1.0/data/mock-users-data-mem.mjs
 [mock-tasks-data]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week09/example-tasks-v1.1.0/data/mock-tasks-data-mem.mjs
-[commons-internal-errors]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week08/example-tasks-v1.1.0/Week09/commons/internal-errors.mjs
+[commons-internal-errors]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week09/example-tasks-v1.1.0/commons/internal-errors.mjs
