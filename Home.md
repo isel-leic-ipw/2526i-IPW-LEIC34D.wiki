@@ -24,3 +24,4 @@
 14. [OpenAPI Specification](https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/wiki/14-OpenAPI)
 15. [Designing a Web API: Structure and Web API Modules](https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/wiki/15-Designing-a-Web-API)
 16. [Designing a Web API: Services Modules](https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/wiki/16-Designing-a-Web-API-Services)
+17. [Designing a Web API: Dependency Injection](https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/wiki/17-Designing-a-Web-API-DI)
