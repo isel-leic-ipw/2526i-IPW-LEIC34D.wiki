@@ -46,8 +46,8 @@
     TASK_NOT_FOUND: (what) => { 
       return new Error(INTERNAL_ERROR_CODES.NOT_FOUND,`Task ${what} not found`);
     },
-    USER_NOT_FOUND: (who) => { 
-      return new Error(INTERNAL_ERROR_CODES.USER_NOT_FOUND,`User ${who} not found`);
+    USER_NOT_FOUND: () => { 
+      return new Error(INTERNAL_ERROR_CODES.USER_NOT_FOUND,`User not found`);
     },
     USER_ALREADY_EXISTS: (who) => {
       return new Error(INTERNAL_ERROR_CODES.USER_ALREADY_EXISTS, `User ${who} already exists. Try another username.`);
@@ -160,7 +160,7 @@ export function getAllTasks(query, userToken){
   }
   if (queryLen == 1 && "search" in query){
     const querySearch = query["search"];
-    const searchedTasks = tasksData.searchTasks(tasks, querySearch);
+    tasksData.searchTasks(tasks, querySearch);
     return searchedTasks;
   }
   else {
@@ -199,15 +199,15 @@ describe("Testing Tasks Management API services with mock tasks data", () => {
     it("This should return an array with only one task", () => {
       // Act
       const tasks = tasksServices.getAllTasks({search: taskId}, userToken);
-      const task3 = tasksServices.getTask(taskId, userToken);
+      const task1 = tasksServices.getTask(taskId, userToken);
       // Assert
       assert.equal(tasks.length, 1);
-      assert.deepStrictEqual(tasks[0], task3);
+      assert.deepStrictEqual(tasks[0], task1);
     });
   });
 
   describe("Getting all tasks with invalid query", () => {
-    it("Getting all tasks with invalid query should return an internal error", () => {
+    it("Getting all tasks with invalid query should return an internal error (INVALID_QUERY)", () => {
       // Act
       const output = tasksServices.getAllTasks({filter: "abc"}, userToken);
       // Assert
@@ -216,11 +216,11 @@ describe("Testing Tasks Management API services with mock tasks data", () => {
   });
 
   describe("Getting all tasks with invalid token", () => {
-    it("Getting all tasks with invalid token should return an empty array", () => {
+    it("Getting all tasks with invalid token should return an internal error (USER_NOT_FOUND)", () => {
       // Act
       const output = tasksServices.getAllTasks({}, undefined);
       // Assert
-      assert.deepStrictEqual(output, []);
+      assert.deepStrictEqual(output, errors.USER_NOT_FOUND());
     });
   });
 
@@ -239,6 +239,9 @@ export function getTask(idTask, userToken){
     return errors.INVALID_PARAMETER(idTask);
   }
   const userId = usersServices.getUserId(userToken);
+  if (! userId) {
+    return errors.USER_NOT_FOUND();
+  }
   const task = tasksData.getTask(idTask, userId);
   if (! task) {
     return errors.TASK_NOT_FOUND(idTask);
@@ -292,6 +295,9 @@ describe("Testing Tasks Management API services with mock tasks data", () => {
 // Output: a task or a internal error object.
 export function addTask(newTask, userToken){
   const userId = usersServices.getUserId(userToken);
+  if (! userId) {
+    return errors.USER_NOT_FOUND();
+  }
   if (! tasksData.isValidTask(newTask)){
     return errors.INVALID_TASK();
   }
@@ -323,6 +329,7 @@ describe("Testing Tasks Management API services with mock tasks data", () => {
       assert.deepStrictEqual(taskGet, addedTask, "getTask should return the added task");
     });
   });
+  // Other tests go here...
 });
 ```
 
@@ -343,4 +350,4 @@ describe("Testing Tasks Management API services with mock tasks data", () => {
 [example-tasks-v1.1.0]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week09/example-tasks-v1.1.0/
 [mock-users-data]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week09/example-tasks-v1.1.0/data/mock-users-data-mem.mjs
 [mock-tasks-data]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week09/example-tasks-v1.1.0/data/mock-tasks-data-mem.mjs
-[commons-internal-errors]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week09/example-tasks-v1.1.0/commons/internal-errors.mjs
+[commons-internal-errors]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week08/example-tasks-v1.1.0/Week09/commons/internal-errors.mjs
