@@ -101,19 +101,19 @@
 ```html
 <!DOCTYPE html>
 <html>
-	<head>
-	</head>
-	<body>
-		<h1>Title</h1>
+    <head>
+    </head>
+    <body>
+        <h1>Title</h1>
         <h2>Section</h2>
         A <b>table</b>:<br>
-		<table>
+        <table>
             <tr><th>Col 1</th><th>Col 2</th></tr>
             <tr><td><s>val 1</s></td><td><u>val 2</u></td></tr>
             <tr><td><a href="otherPage.html">val 3</a></td><td>val 4</td></tr>
         </table>
-		<ul><li>1st item</li><li>2nd item</li></ul>
-	</body>
+        <ul><li>1st item</li><li>2nd item</li></ul>
+    </body>
 </html>
 ```
 
@@ -213,6 +213,34 @@
 - Example available at: [Week11/html-samples/Sample4.html][html-sample4]
 
 
+### Buttons
+
+- A button is useful to create interaction with the user and trigger events.
+- Tag `input` with `type="button"`:
+
+    ```html
+        <input type="button" value="Click here">
+
+    ```
+
+- Tag `button`:
+
+    ```html
+        <button type="button">Click here!</button>
+    ```
+
+- Any HTML element (*e.g.*, a button) has attribute to handle events, such as click, page loading, ...
+- Example of the attribute `onclick` in a `button`:
+    - Allows to define an action to the button for the click event.
+    - The action is a Javascript code.
+    ```html
+    <button type="button" onclick='console.log("Console message!");'>
+        Generate a console.log()
+    </button>
+    ```
+
+- Example available at: [Week11/html-samples/Sample8.html][html-sample8]
+
 ### Forms
 
 - An **HTML form** is used to obtain user inputs.
@@ -279,7 +307,7 @@
     - `<select>`: defines a dropdown list.
     - `<option>`: defines an option that can be selected (inside a `<select>`).
     - `<optgroup>`: defines a group of related options in a dropdown list.
-    - `<button>`: defines a button (as described earlier).
+    - `<button>`: defines a button.
     - `<fieldset>`: used to group related data in a form.
     - `<legend>`: defines a caption for the `<fieldset>` element.
     - `<datalist>`: specifies a list of predefined options for an `<input>` element.
@@ -322,25 +350,6 @@
 
 - Example available at: [Week11/html-samples/Sample6.html][html-sample6]
 
-
-#### Submission Button
-
-- A button is useful to create interaction with the user and trigger events.
-- There is `input` with `type="button"`.
-
-    ```html
-        <input type="button" value="Click here">
-
-    ```
-
-- There is also the `button` tag.
-
-    ```html
-        <button type="button">Click here!</button>
-    ```
-
-- Example available at: [Week11/html-samples/Sample8.html][html-sample8]
-
 #### Form Method: POST
 
 - In POST, the message goes in the body with the `Content_type` *URL-encoded*:
@@ -349,6 +358,7 @@
     - key: value of the "name" field;
     - value: value of the "value" field or input value (*e.g.*, value of the text box).
     - Example: `name="Ana"&surname="Silva"`
+- For sensitive data, this is the recommended method.
 
 #### Form Method: GET
 
@@ -647,15 +657,15 @@
 - Another example available at [Week11/html-samples/semantic-Bootstrap.html][semantic-Bootstrap].
 
 ---
-[base]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC33D/blob/main/
-[html-sample1]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC33D/blob/main/Week11/html-samples/Sample1.html
-[html-sample2]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC33D/blob/main/Week11/html-samples/Sample2.html
-[html-sample3]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC33D/blob/main/Week11/html-samples/Sample3.html
-[html-sample4]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC33D/blob/main/Week11/html-samples/Sample4.html
-[html-sample5]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC33D/blob/main/Week11/html-samples/Sample5.html
-[html-sample6]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC33D/blob/main/Week11/html-samples/Sample6.html
-[html-sample7]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC33D/blob/main/Week11/html-samples/Sample7.html
-[html-sample8]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC33D/blob/main/Week11/html-samples/Sample8.html
-[html-sample9]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC33D/blob/main/Week11/html-samples/Sample9.html
-[semantic-Bootstrap]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC33D/blob/main/Week11/html-samples/semantic-Bootstrap.html
-[test-server]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC33D/blob/main/Week11/test-server
+[base]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/
+[html-sample1]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week11/html-samples/Sample1.html
+[html-sample2]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week11/html-samples/Sample2.html
+[html-sample3]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week11/html-samples/Sample3.html
+[html-sample4]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week11/html-samples/Sample4.html
+[html-sample5]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week11/html-samples/Sample5.html
+[html-sample6]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week11/html-samples/Sample6.html
+[html-sample7]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week11/html-samples/Sample7.html
+[html-sample8]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week11/html-samples/Sample8.html
+[html-sample9]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week11/html-samples/Sample9.html
+[semantic-Bootstrap]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week11/html-samples/semantic-Bootstrap.html
+[test-server]: https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/blob/main/Week11/test-server
