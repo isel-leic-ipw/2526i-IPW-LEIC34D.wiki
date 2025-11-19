@@ -22,7 +22,7 @@
     - Root Node: the topmost node in the structure, with no parent.
     - Parent Node: a node that has one or more child nodes connected to it.
     - Child Node: a node that is connected to a parent node.
-    Leaf Node: a node at the end of a branch that has no children.
+    - Leaf Node: a node at the end of a branch that has no children.
     - Edges: the lines connecting the nodes, representing the relationships between them. 
 - At the highest level of abstraction, an HTML document contains two elements:
     - `head`: 
