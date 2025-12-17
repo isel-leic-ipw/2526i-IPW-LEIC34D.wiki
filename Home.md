@@ -31,3 +31,4 @@
 21. [Template Engine](https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/wiki/21-Template-Engine)
 22. [Elasticsearch](https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/wiki/22-Elasticsearch)
 23. [Authentication with Passport](https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/wiki/23-Authentication-with-Passport)
+24. [Client-side Javascript](https://github.com/isel-leic-ipw/2526i-IPW-LEIC34D/wiki/24-Client-Side)
